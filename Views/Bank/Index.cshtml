@@ -1,0 +1,44 @@
+@model IEnumerable<MyWebApp.Models.Account>
+
+@{
+    ViewData["Title"] = "Accounts";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="m-0">Accounts</h2>
+    <a class="btn btn-primary" asp-action="Create">Create new account</a>
+ </div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+    <thead>
+        <tr>
+            <th>Owner</th>
+            <th>Balance</th>
+            <th>Created</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.OwnerName</td>
+            <td>@a.Balance.ToString("C")</td>
+            <td>@a.CreatedAt.ToLocalTime().ToString("g")</td>
+            <td>
+                        <a class="btn btn-sm btn-outline-secondary me-1" asp-action="Details" asp-route-id="@a.Id">Details</a>
+                        <form method="post" asp-action="Delete" asp-route-id="@a.Id" class="d-inline" onsubmit="return confirm('Delete account for @a.OwnerName? This cannot be undone.');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+            </table>
+        </div>
+    </div>
+</div>

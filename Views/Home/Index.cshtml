@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Bank Dashboard";
+    var totalAccounts = (int?)ViewBag.TotalAccounts ?? 0;
+    var totalBalance = (decimal?)ViewBag.TotalBalance ?? 0m;
+    var recentAccounts = (IEnumerable<MyWebApp.Models.Account>?)ViewBag.RecentAccounts ?? Enumerable.Empty<MyWebApp.Models.Account>();
+}
+
+<div class="py-4">
+    <div class="jumbotron bg-light p-4 rounded-3">
+    <h1 class="display-5">Welcome to SecureWealth Bank</h1>
+    <p class="lead">Manage accounts, deposits, withdrawals and transfers — all in-memory for demo purposes.</p>
+        <hr class="my-3" />
+        <p>
+            <a class="btn btn-primary btn-lg me-2" asp-controller="Bank" asp-action="Index">View Accounts</a>
+            <a class="btn btn-outline-primary btn-lg" asp-controller="Bank" asp-action="Create">Create Account</a>
+        </p>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Accounts</h5>
+                    <p class="card-text display-6">@totalAccounts</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Balance</h5>
+                    <p class="card-text display-6">@totalBalance.ToString("C")</p>
+                    <p class="text-muted small">All amounts are held in-memory and reset when the app restarts.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <h4>Recent accounts</h4>
+        <table class="table table-sm">
+            <thead>
+                <tr><th>Owner</th><th>Balance</th><th>Created</th><th></th></tr>
+            </thead>
+            <tbody>
+            @foreach (var a in recentAccounts)
+            {
+                <tr>
+                    <td>@a.OwnerName</td>
+                    <td>@a.Balance.ToString("C")</td>
+                    <td>@a.CreatedAt.ToLocalTime().ToString("g")</td>
+                    <td><a class="btn btn-sm btn-outline-secondary" asp-controller="Bank" asp-action="Details" asp-route-id="@a.Id">Details</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

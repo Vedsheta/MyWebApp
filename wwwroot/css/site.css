@@ -1,0 +1,39 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* Bank themed styles */
+.brand-mark{
+    font-size: 1.4rem;
+}
+
+.jumbotron{
+    background: linear-gradient(90deg, rgba(37,140,251,0.08), rgba(37,140,251,0.03));
+}
+
+.card .display-6{ font-weight:700; }
+
+table.table tbody tr:hover{ background:#f8f9fa; }
+
+.form-control.currency::placeholder{ opacity:0.6; }
+
+footer.footer{ position:fixed; left:0; bottom:0; width:100%; background:#fff; border-top:1px solid #e9ecef; }

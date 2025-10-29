@@ -1,0 +1,110 @@
+@model MyWebApp.Models.Account
+
+@{
+    ViewData["Title"] = "Account Details";
+    var txs = (IEnumerable<MyWebApp.Models.Transaction>)ViewBag.Transactions ?? Enumerable.Empty<MyWebApp.Models.Transaction>();
+    var accounts = (IEnumerable<MyWebApp.Models.Account>)ViewBag.Accounts ?? Enumerable.Empty<MyWebApp.Models.Account>();
+}
+
+<h2>Account: @Model.OwnerName</h2>
+
+<div class="mb-3">
+    <strong>Balance:</strong> @Model.Balance.ToString("C")
+</div>
+
+<div class="mb-3">
+    <form method="post" asp-action="Delete" asp-route-id="@Model.Id" onsubmit="return confirm('Delete this account? This action cannot be undone.');" class="d-inline">
+        @Html.AntiForgeryToken()
+        <button class="btn btn-danger btn-sm">Delete account</button>
+    </form>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Deposit</h5>
+                <form method="post" asp-action="Deposit">
+                    <input type="hidden" name="accountId" value="@Model.Id" />
+                    <div class="mb-2 input-group">
+                        <span class="input-group-text">₹</span>
+                        <input name="amount" class="form-control" type="number" step="0.01" min="0" />
+                    </div>
+                    <div class="mb-2"><input name="description" class="form-control" placeholder="Description (optional)" /></div>
+                    <button class="btn btn-success">Deposit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Withdraw</h5>
+                <form method="post" asp-action="Withdraw">
+                    <input type="hidden" name="accountId" value="@Model.Id" />
+                    <div class="mb-2 input-group">
+                        <span class="input-group-text">₹</span>
+                        <input name="amount" class="form-control" type="number" step="0.01" min="0" />
+                    </div>
+                    <div class="mb-2"><input name="description" class="form-control" placeholder="Description (optional)" /></div>
+                    <button class="btn btn-warning">Withdraw</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Transfer</h5>
+                <form method="post" asp-action="Transfer">
+                    <input type="hidden" name="fromAccountId" value="@Model.Id" />
+                    <div class="mb-2">
+                        <select name="toAccountId" class="form-select">
+                            <option value="">-- select account --</option>
+                            @foreach (var a in accounts.Where(a => a.Id != Model.Id))
+                            {
+                                <option value="@a.Id">@a.OwnerName (@a.Balance.ToString("C"))</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-2 input-group">
+                        <span class="input-group-text">₹</span>
+                        <input name="amount" class="form-control" type="number" step="0.01" min="0" />
+                    </div>
+                    <div class="mb-2"><input name="description" class="form-control" placeholder="Description (optional)" /></div>
+                    <button class="btn btn-info">Transfer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<h4>Transactions</h4>
+<table class="table table-sm">
+    <thead>
+        <tr><th>Date</th><th>Type</th><th>Amount</th><th>Balance</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var t in txs)
+    {
+        <tr>
+            <td>@t.Date.ToLocalTime().ToString("g")</td>
+            <td>@t.Type</td>
+            <td>@t.Amount.ToString("C")</td>
+            <td>@t.BalanceAfter.ToString("C")</td>
+            <td>@t.Description</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<a class="btn btn-secondary" asp-action="Index">Back to accounts</a>
